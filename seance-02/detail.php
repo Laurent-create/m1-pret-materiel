@@ -1,3 +1,41 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$id = $_GET['id'] ?? null;
+
+if ($id === null) {
+    header("HTTP/1.0 404 Not Found");
+    exit("Identifiant d'équipement invalide.");
+}
+
+$pdo = connecter();
+
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = :id');
+$stmt->execute(['id' => $id]);
+$equipement = $stmt->fetch();
+
+if (!$equipement) {
+    header("HTTP/1.0 404 Not Found");
+    exit("Équipement introuvable.");
+}
+
+$stmt = $pdo->prepare(
+    'SELECT * FROM prets
+     WHERE equipement_id = :id
+     ORDER BY date_sortie DESC, id DESC'
+);
+$stmt->execute(['id' => $id]);
+$prets = $stmt->fetchAll();
+
+$couleurEtat = 'text-bg-danger';
+
+if ($equipement['etat'] === 'Disponible') {
+    $couleurEtat = 'text-bg-success';
+} elseif ($equipement['etat'] === 'Prêté') {
+    $couleurEtat = 'text-bg-warning';
+}
+?>
+
 <!DOCTYPE html>
 <html data-bs-theme="light" lang="fr">
 
@@ -42,22 +80,43 @@
         <a class="text-decoration-none mb-4" href="liste.php">Retour à la liste</a>
         <div class="border border-2 border-black p-4">
             <div class="d-flex justify-content-between">
-                <h4>VP-001 · Vidéoprojecteur</h4>
-                <p><span class="badge text-bg-success">Disponible</span></p>
+                <h4>
+                    <?= e($equipement['reference']) ?>
+                    ·
+                    <?= e($equipement['designation']) ?>
+                </h4>
+                <p>
+                    <span class="badge <?= e($couleurEtat) ?>">
+                        <?= e($equipement['etat']) ?>
+                    </span>
+                </p>
             </div>
             <p>Salle B12 · acheté en 2023</p>
-            <a class="btn btn-light" href="formulaire.php">Emprunter</a>
+            <a
+                class="btn btn-primary"
+                href="formulaire.php?equipement=<?= $equipement['id'] ?>">
+                Emprunter
+            </a>
         </div>
         <div class="mt-4">
             <h4>Historique des prêts</h4>
-            <ul>
-                <li>
-                    <p>Rakoto · 12/11 → 14/11</p>
-                </li>
-                <li>
-                    <p>Rasoa · 03/11 → 05/11</p>
-                </li>
-            </ul>
+            <?php if (count($prets) === 0): ?>
+                <p>Aucun prêt pour cet équipement.</p>
+            <?php else: ?>
+                <ul>
+                    <?php foreach ($prets as $pret): ?>
+                        <li>
+                            <strong><?= e($pret['emprunteur']) ?></strong>
+                            · Sortie : <?= e($pret['date_sortie']) ?>
+                            · Retour prévu : <?= e($pret['date_retour_prevue']) ?>
+
+                            <?php if ($pret['date_retour_effective'] !== null): ?>
+                                · Retour effectif : <?= e($pret['date_retour_effective']) ?>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
         </div>
     </main>
 

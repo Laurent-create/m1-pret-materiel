@@ -34,8 +34,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:00 | 1 | Trous complétés |  Aucune | |
 | 21:15 | 2 | remplacez le tableau statique par un tableau alimenté par la base | Aucune | |
 | 21:30 | 3 | Faire en sorte que le formulaire fonctionne correctement selon les consignes données | Oublie de certaine syntaxe | Voir documenation sur google |
-| | 4 | | | |
-| | 5 | | | |
+| 23:30 | 4 | réalisation du cahier de charge de detail.php | Ne pas savoir comme faire un erreur 404 | Documentation sur google |
+| 23:45 | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse : 
+> Réponse : Après une actualisation les données dans le body sont toujours gardé donc le requete ce lance à nouveau avec erreur car l'equipement n'est plus dispo.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
