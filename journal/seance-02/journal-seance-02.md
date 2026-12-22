@@ -35,8 +35,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:15 | 2 | remplacez le tableau statique par un tableau alimenté par la base | Aucune | |
 | 21:30 | 3 | Faire en sorte que le formulaire fonctionne correctement selon les consignes données | Oublie de certaine syntaxe | Voir documenation sur google |
 | 23:30 | 4 | réalisation du cahier de charge de detail.php | Ne pas savoir comme faire un erreur 404 | Documentation sur google |
-| 23:45 | 5 | | | |
-| | 6 | | | |
+| 23:45 | 5 | Factorisation du header et footer avec include | Aucune | |
+| 00:00 | 6 | | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
