@@ -31,9 +31,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 21:00 | 1 | Trous complétés |  Aucune | |
+| 21:15 | 2 | remplacez le tableau statique par un tableau alimenté par la base | Aucune | |
+| 21:30 | 3 | Faire en sorte que le formulaire fonctionne correctement selon les consignes données | Oublie de certaine syntaxe | Voir documenation sur google |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -43,15 +43,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Il n'y a pas de différence entre le première et la seconde fois car les tables sont supprimés puis recréer. `PDO::ERRMODE_EXCEPTION` sert à afficher les erreurs sql. Le fichier `.sqlite` n'est pas versionné car la base de donnée ne change pas, c'est les données à l'intérieur qui change.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Il n'y pas de différence entre ces deux syntaxe. (int) sert à parser le valeur de $eq['id'] en nombre.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : 
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
