@@ -92,11 +92,11 @@ $equipements = $stmt->fetchAll();
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : <strong><?= $pret['emprunteur'] ?></strong>
+- **Valeur enregistrée** : <script>alert('XSS')</script>
+- **Comportement observé dans la page** : Une alerte s'affiche 
+- **Explication** : le script est exécuter par php 
+- **Correction appliquée et résultat** : remettre la méthode echappe e()
 
 ---
 
