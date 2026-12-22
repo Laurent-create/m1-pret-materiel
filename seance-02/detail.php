@@ -69,7 +69,7 @@
     <script>
         var htmlStructure = document.documentElement;
         var button = document.getElementById("mode-sombre")
-        document.addEventListener("click", function() {
+        button.addEventListener("click", function() {
             if (htmlStructure.getAttribute("data-bs-theme") === "light") {
                 htmlStructure.setAttribute("data-bs-theme", "dark");
                 button.textContent = "dark";

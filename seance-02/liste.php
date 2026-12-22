@@ -1,3 +1,9 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 <!DOCTYPE html>
 <html data-bs-theme="light" lang="fr">
 
@@ -40,58 +46,51 @@
 
     <main class="container flex-grow-1 d-flex flex-column justify-content-center m-4">
         <h2>Équipements</h2>
-        <table class="table table-striped table-hover">
-            <thead>
-                <tr>
-                    <th>Référence</th>
-                    <th>Désignation</th>
-                    <th>État</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>VP-001</td>
-                    <td>Vidéo projecteur</td>
-                    <td>
-                        <span class="badge text-bg-success">
-                            Disponible
-                        </span>
-                    </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-002</td>
-                    <td>Disque dur</td>
-                    <td>
-                        <span class="badge text-bg-warning">
-                            Prêté
-                        </span>
-                    </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-003</td>
-                    <td>Souris</td>
-                    <td>
-                        <span class="badge text-bg-danger">
-                            En panne
-                        </span>
-                    </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-004</td>
-                    <td>Manette</td>
-                    <td>
-                        <span class="badge text-bg-warning">
-                            Prêté
-                        </span>
-                    </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-            </tbody>
-        </table>
+        <?php if (count($equipements) < 1): ?>
+            <p>Aucun équipement</p>
+        <?php endif; ?>
+        <?php if (count($equipements) >= 1): ?>
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Désignation</th>
+                        <th>État</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($equipements as $eq): ?>
+                        <tr>
+                            <td><?= e($eq['reference']) ?></td>
+                            <td><?= e($eq['designation']) ?></td>
+                            <?php if (e($eq['etat']) === "Disponible"): ?>
+                                <td>
+                                    <span class="badge text-bg-success">
+                                        <?= e($eq['etat']) ?>
+                                    </span>
+                                </td>
+                            <?php endif; ?>
+                            <?php if (e($eq['etat']) === "Prêté"): ?>
+                                <td>
+                                    <span class="badge text-bg-warning">
+                                        <?= e($eq['etat']) ?>
+                                    </span>
+                                </td>
+                            <?php endif; ?>
+                            <?php if (e($eq['etat']) === "En panne"): ?>
+                                <td>
+                                    <span class="badge text-bg-danger">
+                                        <?= e($eq['etat']) ?>
+                                    </span>
+                                </td>
+                            <?php endif; ?>
+                            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
     </main>
 
     <footer class="text-center border-top text-body-secondary">
@@ -102,7 +101,7 @@
     <script>
         var htmlStructure = document.documentElement;
         var button = document.getElementById("mode-sombre")
-        document.addEventListener("click", function() {
+        button.addEventListener("click", function() {
             if (htmlStructure.getAttribute("data-bs-theme") === "light") {
                 htmlStructure.setAttribute("data-bs-theme", "dark");
                 button.textContent = "dark";
