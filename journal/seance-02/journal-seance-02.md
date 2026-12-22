@@ -8,7 +8,7 @@
 | **Durée réelle** | 04 heures |
 | **Dépôt public** | https://github.com/Laurent-create/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | séance 2 dernier commit |
 
 
 ---
