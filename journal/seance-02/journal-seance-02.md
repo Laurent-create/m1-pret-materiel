@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse :  57 lignes étaient identiques entre les quatre pages. si le fichier n'existe pas, inclide met une avertissement alors que require met une erreur fatal. Ce qu'il y a de fagile est mal rénomage ou oublie, provoquant des erreurs.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Le navigateur empêche l’envoi car les champs sont obligatoires | Oui |
+| E-mail invalide | Le navigateur empêche l’envoi et le serveur vérifie aussi l’e-mail | Oui |
+| Retour antérieur à la sortie | Un message « Date retour invalide » s’affiche. | Oui |
+| Prêt valide : prêt enregistré, état de l’équipement modifié | Le prêt est enregistré et l’état devient « Prêté » | oui |
+| Actualisation (F5) après enregistrement | renvoyer du formulaire provoquant une erreur | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Le serveur refuse le prêt et affiche « équipement non dispo ». | Oui |
 
 ---
 
@@ -81,10 +81,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Expérience A : injection SQL
 
 - **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $recherche . "%' ORDER BY reference";
+- **Recherche normale** (valeur saisie et résultat) : en saisissant Vidéoprojecteur, l’équipement correspondant s’affiche.
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : Le résultat est tous les équipements
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
+$stmt->execute(['recherche' => '%' . $recherche . '%']);
+$equipements = $stmt->fetchAll();
+- **Résultat après correction** :  Aucun équipement ne s’affiche,
 
 ### Expérience B : faille XSS
 

@@ -7,10 +7,20 @@ $pageActive = 'equipements';
 require __DIR__ . '/inc/header.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$recherche = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
+$stmt->execute(['recherche' => '%' . $recherche . '%']);
+$equipements = $stmt->fetchAll();
 ?>
 <main class="container flex-grow-1 d-flex flex-column justify-content-center m-4">
     <h2>Équipements</h2>
+    <form action="liste.php" method="get" class="mb-3">
+        <label for="q" class="form-label">Rechercher par désignation</label>
+        <div class="d-flex gap-2">
+            <input class="form-control" type="search" id="q" name="q" value="<?= e($recherche) ?>">
+            <button class="btn btn-primary" type="submit">Rechercher</button>
+        </div>
+    </form>
     <?php if (count($equipements) < 1): ?>
         <p>Aucun équipement</p>
     <?php endif; ?>
