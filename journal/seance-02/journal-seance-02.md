@@ -5,8 +5,8 @@
 | **Numéro ETU** | ETU003337 |
 | **Nom et prénom** | RANDRIAMANANJARA Mamisoa Laurent |
 | **Date** | 22/12/2027 |
-| **Durée réelle** |  |
-| **Dépôt public** | https://github.com/aurent-create/m1-pret-materiel |
+| **Durée réelle** | 04 heures |
+| **Dépôt public** | https://github.com/Laurent-create/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
 
@@ -36,8 +36,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:30 | 3 | Faire en sorte que le formulaire fonctionne correctement selon les consignes données | Oublie de certaine syntaxe | Voir documenation sur google |
 | 23:30 | 4 | réalisation du cahier de charge de detail.php | Ne pas savoir comme faire un erreur 404 | Documentation sur google |
 | 23:45 | 5 | Factorisation du header et footer avec include | Aucune | |
-| 00:00 | 6 | | | |
-| | 7 | | | |
+| 00:00 | 6 | Réalisation des deux expériences | Aucune | |
+| 00:30 | 7 | Option B, création du filtre combinable | Aucune | |
 
 ### Questions posées par le TP
 
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, des vérifications doit etre effectué dans le serveur de l'app si la base ne suffit plus. Non, il ne sont pas interchangeables car le requete préparéer fait passer le alert, dans un fichier php sans échappement HTLM le code js est exécuter provoquant l'alert.
 
 ---
 
@@ -114,18 +114,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
 - **Apprentissage** (une phrase, avec vos mots) :
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 6. Erreurs et corrections
@@ -140,10 +128,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : B
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+Création de select pour les état. Ensuite, Concatené les requetes et utiliser un bind param pour désignation 
+- **Résultat** (captures dans `journal/seance-02/captures/`) : defiB.png
+- **Limites constatées** : Aucune
 
 ---
 
@@ -151,59 +140,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET sert à passer des informations que l'utilisateur peut voir (dans l'url), mais post sert à passer des informations privée que l'on souhaite caché au utilisateur. GET est par exemple utiliser pour le filtre et POST pour le formulaire.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requete préparée permet d'éviter les injections sql 
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+>  Le role de htmlspecialchars c'est de permettre d'afficher les caractères spéciaux comme < ou > sans les exécuter comme code php ou autre
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> La redirection sert à avoir une page nouveau et enlève le body du requete du navigatuer 
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Include ne provoque pas d'erreur si le fichier n'existe pas alors que require lui provoque une erreur fatale
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+>  Le code PHP, HTML et les requêtes SQL sont mélangés dans un même fichier. Il y a encore des répétitions de code.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Pourquoi l'échappement est utile
+- **Une notion encore floue** : aucune
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune 
+- **Part du travail assistée par l'IA** (estimation en %) : 0%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Code PHP, html et requete SQL dans un meme fichier 
+  2. Il y a encore des répétitions de code
+  3. Certaines variables sont utilisées dans plusieurs fichiers, un oubli ou une erreur sur leur nom peut provoquer un mauvais affichage
+- **Question à poser en début de séance 3** : Aucune
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé

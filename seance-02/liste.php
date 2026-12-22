@@ -8,8 +8,19 @@ require __DIR__ . '/inc/header.php';
 
 $pdo = connecter();
 $recherche = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
-$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
-$stmt->execute(['recherche' => '%' . $recherche . '%']);
+$etat = isset($_GET['etat']) && is_string($_GET['etat']) ? $_GET['etat'] : '';
+$sql = 'SELECT * FROM equipements WHERE designation LIKE :recherche';
+if ($etat !== '') {
+    $sql .= ' AND etat = :etat';
+}
+$sql .= ' ORDER BY reference';
+$stmt = $pdo->prepare($sql);
+$termeRecherche = '%' . $recherche . '%';
+$stmt->bindParam(':recherche', $termeRecherche);
+if ($etat !== '') {
+    $stmt->bindParam(':etat', $etat);
+}
+$stmt->execute();
 $equipements = $stmt->fetchAll();
 ?>
 <main class="container flex-grow-1 d-flex flex-column justify-content-center m-4">
@@ -18,6 +29,15 @@ $equipements = $stmt->fetchAll();
         <label for="q" class="form-label">Rechercher par désignation</label>
         <div class="d-flex gap-2">
             <input class="form-control" type="search" id="q" name="q" value="<?= e($recherche) ?>">
+            <label for="etat" class="visually-hidden">État</label>
+            <select class="form-select" id="etat" name="etat">
+                <option value="">Tous les états</option>
+                <?php foreach (['Disponible', 'Prêté', 'En panne'] as $choixEtat): ?>
+                    <option value="<?= e($choixEtat) ?>" <?= $etat === $choixEtat ? 'selected' : '' ?>>
+                        <?= e($choixEtat) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
             <button class="btn btn-primary" type="submit">Rechercher</button>
         </div>
     </form>

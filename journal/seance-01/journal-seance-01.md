@@ -6,7 +6,7 @@
 | **Nom et prénom** | RANDRIAMANANJARA Mamisoa Laurent |
 | **Date** | 22/12/2027 |
 | **Durée réelle** | 2 heures |
-| **Dépôt public** | https://github.com/aurent-create/m1-pret-materiel |
+| **Dépôt public** | https://github.com/Laurent-create/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | "Rendu séance 1" |
 
