@@ -21,13 +21,13 @@
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav m-auto gap-2">
                         <li class="nav-item">
-                            <a href="index.html" class="nav-link">Accueil</a>
+                            <a href="index.php" class="nav-link">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a href="liste.html" class="nav-link active" aria-current="page">Équipements</a>
+                            <a href="liste.php" class="nav-link active" aria-current="page">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a href="formulaire.html" class="nav-link">Nouveau prêt</a>
+                            <a href="formulaire.php" class="nav-link">Nouveau prêt</a>
                         </li>
                     </ul>
                 </div>
@@ -58,7 +58,7 @@
                             Disponible
                         </span>
                     </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
+                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
                 </tr>
                 <tr>
                     <td>VP-002</td>
@@ -68,7 +68,7 @@
                             Prêté
                         </span>
                     </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
+                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
                 </tr>
                 <tr>
                     <td>VP-003</td>
@@ -78,7 +78,7 @@
                             En panne
                         </span>
                     </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
+                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
                 </tr>
                 <tr>
                     <td>VP-004</td>
@@ -88,7 +88,7 @@
                             Prêté
                         </span>
                     </td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
+                    <td><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
                 </tr>
             </tbody>
         </table>

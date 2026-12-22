@@ -21,13 +21,13 @@
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav m-auto gap-2">
                         <li class="nav-item">
-                            <a href="index.html" class="nav-link">Accueil</a>
+                            <a href="index.php" class="nav-link">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a href="liste.html" class="nav-link">Équipements</a>
+                            <a href="liste.php" class="nav-link">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a href="formulaire.html" class="nav-link active" aria-current="page">Nouveau prêt</a>
+                            <a href="formulaire.php" class="nav-link active" aria-current="page">Nouveau prêt</a>
                         </li>
                     </ul>
                 </div>
@@ -87,7 +87,7 @@
     <script>
         var htmlStructure = document.documentElement;
         var button = document.getElementById("mode-sombre")
-        document.addEventListener("click", function () {
+        document.addEventListener("click", function() {
             if (htmlStructure.getAttribute("data-bs-theme") === "light") {
                 htmlStructure.setAttribute("data-bs-theme", "dark");
                 button.textContent = "dark";
