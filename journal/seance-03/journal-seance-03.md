@@ -39,7 +39,7 @@ Les trois lignes de défauts de la séance 2 sont :
 | 15:40 | 1 | Teste des différentes changement d'url avec le code fournie pour index.php dans public, Complété trous, et connexion pdo avec une variable static pour eviter de faire appel à la base à chaque fois | méthode pour parse (rtrim) | Lecture du documentation officielle |
 | 16:05 | 2 | Complété les trous, Création des actions provisoires dans src/actions.php, Tester les différentes appelles | Aucune | |
 | 16:40 | 3 | Suivie du cahier de charge, Déplacer le code page par page, Supprimer les anciens fichiers et Mettre à jour init.php | Sur le fonctionnement de $gabarit,  ob_start et ob_get_clean | Voir dans la section IA |
-| | 4 | | | |
+| 17:40 | 4 | Faire les requetes demandé et complété le journal | Aucune | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -67,15 +67,15 @@ Les trois lignes de défauts de la séance 2 sont :
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | Page d'accueil | oui |
+| `GET /equipements/` | Liste des équipements | oui |
+| `GET /equipements/3?q=x` | Détails de l'équipement 3 | oui |
+| `GET /equipements/999` | Erreur 404 avec equipement introuvale | oui |
+| `GET /equipements/abc` | Page introuvable | oui |
+| `POST /equipements` | Enregistrement d'un prets | oui |
+| `GET /prets/3/retour` | Erreur 405 avec méthode non autorisé  |  oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | Retour du pret et changement d'etat | oui |
+| `GET /index.php` | Erreur 404 page introuvale car index.php ne match avec aucune route | oui |
 
 ---
 
