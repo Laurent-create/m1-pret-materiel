@@ -1,128 +1,35 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$titre = 'Equipements';
-$pageActive = 'equipements';
-
-require __DIR__ . '/inc/header.php';
-
-$id = $_GET['id'] ?? null;
-
-if ($id === null) {
-    header("HTTP/1.0 404 Not Found");
-    exit("Identifiant d'équipement invalide.");
-}
-
-$pdo = connecter();
-
-$stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = :id');
-$stmt->execute(['id' => $id]);
-$equipement = $stmt->fetch();
-
-if (!$equipement) {
-    header("HTTP/1.0 404 Not Found");
-    exit("Équipement introuvable.");
-}
-
-$stmt = $pdo->prepare(
-    'SELECT * FROM prets
-     WHERE equipement_id = :id
-     ORDER BY date_sortie DESC, id DESC'
-);
-$stmt->execute(['id' => $id]);
-$prets = $stmt->fetchAll();
-
-$couleurEtat = 'text-bg-danger';
-
-if ($equipement['etat'] === 'Disponible') {
-    $couleurEtat = 'text-bg-success';
-} elseif ($equipement['etat'] === 'Prêté') {
-    $couleurEtat = 'text-bg-warning';
-}
-?>
-
-<!DOCTYPE html>
-<html data-bs-theme="light" lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <title>Équipements | Prêt de matériel</title>
-</head>
-
-<body class="min-vh-100 d-flex flex-column">
-    <header>
-        <nav class="navbar navbar-expand-md bg-light">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">Prêt de matériel</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                    aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav m-auto gap-2">
-                        <li class="nav-item">
-                            <a href="index.php" class="nav-link">Accueil</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="liste.php" class="nav-link active" aria-current="page">Équipements</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="formulaire.php" class="nav-link">Nouveau prêt</a>
-                        </li>
-                    </ul>
-                </div>
-                <button class="btn btn-light" id="mode-sombre" type="button">
-                    Sombre
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <main class="container flex-grow-1 d-flex flex-column justify-content-center m-4">
-        <a class="text-decoration-none mb-4" href="liste.php">Retour à la liste</a>
-        <div class="border border-2 border-black p-4">
-            <div class="d-flex justify-content-between">
-                <h4>
-                    <?= e($equipement['reference']) ?>
-                    ·
-                    <?= e($equipement['designation']) ?>
-                </h4>
-                <p>
-                    <span class="badge <?= e($couleurEtat) ?>">
-                        <?= e($equipement['etat']) ?>
-                    </span>
-                </p>
-            </div>
-            <p>Salle B12 · acheté en 2023</p>
-            <a
-                class="btn btn-primary"
-                href="formulaire.php?equipement=<?= $equipement['id'] ?>">
-                Emprunter
-            </a>
+<main class="container flex-grow-1 my-4">
+    <a class="text-decoration-none d-inline-block mb-4" href="<?= e(url('/equipements')) ?>">Retour à la liste</a>
+    <div class="border border-2 p-4">
+        <div class="d-flex justify-content-between">
+            <h4><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h4>
+            <p><span class="badge <?= e(classe_etat($equipement['etat'])) ?>"><?= e($equipement['etat']) ?></span></p>
         </div>
-        <div class="mt-4">
-            <h4>Historique des prêts</h4>
-            <?php if (count($prets) === 0): ?>
-                <p>Aucun prêt pour cet équipement.</p>
-            <?php else: ?>
-                <ul>
-                    <?php foreach ($prets as $pret): ?>
-                        <li>
-                            <strong><?= e($pret['emprunteur']) ?></strong>
-                            · Sortie : <?= e($pret['date_sortie']) ?>
-                            · Retour prévu : <?= e($pret['date_retour_prevue']) ?>
-
-                            <?php if ($pret['date_retour_effective'] !== null): ?>
-                                · Retour effectif : <?= e($pret['date_retour_effective']) ?>
-                            <?php endif; ?>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-        </div>
-    </main>
-
-    <?php require __DIR__ . '/inc/footer.php'; ?>
+        <?php if ($equipement['etat'] === 'Disponible'): ?>
+            <a class="btn btn-primary" href="<?= e(url('/prets/nouveau?equipement=' . (int) $equipement['id'])) ?>">Emprunter</a>
+        <?php endif; ?>
+    </div>
+    <div class="mt-4">
+        <h4>Historique des prêts</h4>
+        <?php if (count($prets) === 0): ?>
+            <p>Aucun prêt pour cet équipement.</p>
+        <?php else: ?>
+            <ul>
+                <?php foreach ($prets as $pret): ?>
+                    <li class="mb-2">
+                        <strong><?= e($pret['emprunteur']) ?></strong>
+                        · Sortie : <?= e($pret['date_sortie']) ?>
+                        · Retour prévu : <?= e($pret['date_retour_prevue']) ?>
+                        <?php if ($pret['date_retour_effective'] !== null): ?>
+                            · Retour effectif : <?= e($pret['date_retour_effective']) ?>
+                        <?php else: ?>
+                            <form action="<?= e(url('/prets/' . (int) $pret['id'] . '/retour')) ?>" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-primary" type="submit">Enregistrer le retour</button>
+                            </form>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </div>
+</main>

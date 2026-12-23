@@ -38,7 +38,7 @@ Les trois lignes de défauts de la séance 2 sont :
 |---|---|---|---|---|
 | 15:40 | 1 | Teste des différentes changement d'url avec le code fournie pour index.php dans public, Complété trous, et connexion pdo avec une variable static pour eviter de faire appel à la base à chaque fois | méthode pour parse (rtrim) | Lecture du documentation officielle |
 | 16:05 | 2 | Complété les trous, Création des actions provisoires dans src/actions.php, Tester les différentes appelles | Aucune | |
-| | 3 | | | |
+| 16:40 | 3 | Suivie du cahier de charge, Déplacer le code page par page, Supprimer les anciens fichiers et Mettre à jour init.php | Sur le fonctionnement de $gabarit,  ob_start et ob_get_clean | Voir dans la section IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -55,7 +55,7 @@ Les trois lignes de défauts de la séance 2 sont :
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Une seule fichier PHP est accessibles depuis le navigateur. Les anciens pages ne contient plus que main et la méthode vue fait en sorte de structure le tout avec le layout 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -94,7 +94,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : partie 3, niveau 2
+- **Partie / niveau** : partie 2, niveau 2
 - **Essai seul avant le prompt (durée, résultat)** : 10 minutes, impossible de trouvé l'expression régulaire à mettre sur le trous 
 - **Prompt envoyé** : Donne moi une documenation assez simple mais complet pour Écrire une expression régulière simple afin de réaliser des urls pour un site dynamique 
 - **Réponse retenue (résumé)** : Une documenation assez complet pour me permettre d'écrire des expression régulière
@@ -104,13 +104,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes, impossible de comprendre ce qui est attendue pour la méthode vue, aucune notion sur $gabarit,  ob_start et ob_get_clean
+- **Prompt envoyé** : Explique moi comment fonctionne $gabarit, ob_start et ob_get_clean, et donne un exemple d'utilisation dans un projet réél
+- **Réponse retenue (résumé)** : Une réponse assez complet qui permet de faire le TP 
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : Lecture et test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris c'est quoi ob_start et ob_get_clean
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
