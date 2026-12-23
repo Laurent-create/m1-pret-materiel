@@ -36,7 +36,7 @@ Les trois lignes de défauts de la séance 2 sont :
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 15:40 | 1 | Teste des différentes changement d'url avec le code fournie pour index.php dans public, Complété trous, et connexion pdo avec une variable static pour eviter de faire appel à la base à chaque fois | méthode pour parse (rtrim) | Lecture du documentation officielle |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -47,7 +47,7 @@ Les trois lignes de défauts de la séance 2 sont :
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant rtrim la différence est le / à la fin mais après rtim cette / est supprimé. public est placé en racine de projet parce que c'est l'entré de la l'application, c'est là que ce trouve index.php. C'est aussi pour sécurité afin de placer les autres éléments du projets hors de la racine.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 

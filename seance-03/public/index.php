@@ -1,12 +1,7 @@
 <?php
-$titre = 'Accueil';
-$pageActive = 'accueil';
+header('Content-Type: text/plain; charset=UTF-8');
 
-require __DIR__ . '/inc/header.php';
-?>
-
-<main class="container flex-grow-1 d-flex flex-column justify-content-center m-4">
-
-</main>
-
-<?php require __DIR__ . '/inc/footer.php'; ?>
+echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
+echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
+echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
+echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
