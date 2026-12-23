@@ -40,7 +40,7 @@ Les trois lignes de défauts de la séance 2 sont :
 | 16:05 | 2 | Complété les trous, Création des actions provisoires dans src/actions.php, Tester les différentes appelles | Aucune | |
 | 16:40 | 3 | Suivie du cahier de charge, Déplacer le code page par page, Supprimer les anciens fichiers et Mettre à jour init.php | Sur le fonctionnement de $gabarit,  ob_start et ob_get_clean | Voir dans la section IA |
 | 17:40 | 4 | Faire les requetes demandé et complété le journal | Aucune | |
-| | 5 | | | |
+| 17:50 | 5 | Réalisation de l'expérience | Aucune | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Les trois lignes de défauts de la séance 2 sont :
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : D'après l'expérience effectué, les dossiers exposé par le serveur comme point d'entré est très sensible car les utilisateurs peuvent récupérer tout ce que contient ce dossier. Donc il faut faire en sorte que les fichiers de configuration, les mots de passe et les bases de données soit dans un autre dossier que celui exposé par le serveur. L'idéal c'est de les séparer aussi.
 
 ---
 
@@ -81,10 +81,10 @@ Les trois lignes de défauts de la séance 2 sont :
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : code 200. Je peux télécharger le fichier pret.sqlite
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  /src/db.php, /templates/layout.php, /data/pret.sqlite avec la base remise dans data/ : code attendu 404 pour les trois adresses, car ces fichiers sont en dehors de public/
+- **Explication du risque** : Si la base est dans public, tout le monde peut y accéder 
+- **Règle d'architecture retenue** : Placer les fichiers sensible en dehors de public ou du dossier exposé par le serveur
 
 ---
 
