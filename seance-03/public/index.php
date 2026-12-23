@@ -1,7 +1,11 @@
 <?php
-header('Content-Type: text/plain; charset=UTF-8');
 
-echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
-echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
-echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
-echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
+require_once __DIR__ . '/../src/config.php';
+require_once RACINE . '/src/db.php';
+require_once RACINE . '/src/helpers.php';
+require_once RACINE . '/src/actions.php';
+require_once RACINE . '/src/router.php';
+
+$routes = require RACINE . '/src/routes.php';
+
+repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);

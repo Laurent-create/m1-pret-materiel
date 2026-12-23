@@ -37,7 +37,7 @@ Les trois lignes de défauts de la séance 2 sont :
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:40 | 1 | Teste des différentes changement d'url avec le code fournie pour index.php dans public, Complété trous, et connexion pdo avec une variable static pour eviter de faire appel à la base à chaque fois | méthode pour parse (rtrim) | Lecture du documentation officielle |
-| | 2 | | | |
+| 16:05 | 2 | Complété les trous, Création des actions provisoires dans src/actions.php, Tester les différentes appelles | Aucune | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -51,7 +51,7 @@ Les trois lignes de défauts de la séance 2 sont :
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'opérateur ... sert à passer en paramètre les contenues d'un tableau. 404 c'est pour les url qui ne sont pas connue et 405 pour des url connue mais méthode inconnue. Il sert à passer les paramètres aux types attendues
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -94,13 +94,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes, impossible de trouvé l'expression régulaire à mettre sur le trous 
+- **Prompt envoyé** : Donne moi une documenation assez simple mais complet pour Écrire une expression régulière simple afin de réaliser des urls pour un site dynamique 
+- **Réponse retenue (résumé)** : Une documenation assez complet pour me permettre d'écrire des expression régulière
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : Lecture 
+- **Apprentissage (une phrase, avec vos mots)** : Sans cette documentation il me serait actuellement impossible de faire un expression 
 
 ### Échange n° 2
 
