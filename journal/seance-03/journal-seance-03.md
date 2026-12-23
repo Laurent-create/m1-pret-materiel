@@ -41,7 +41,7 @@ Les trois lignes de défauts de la séance 2 sont :
 | 16:40 | 3 | Suivie du cahier de charge, Déplacer le code page par page, Supprimer les anciens fichiers et Mettre à jour init.php | Sur le fonctionnement de $gabarit,  ob_start et ob_get_clean | Voir dans la section IA |
 | 17:40 | 4 | Faire les requetes demandé et complété le journal | Aucune | |
 | 17:50 | 5 | Réalisation de l'expérience | Aucune | |
-| | 6 | | | |
+| 18:10 | 6 | Option A : Écrire les routes sous la forme /equipements/{id} | Aucune | |
 
 ### Questions posées par le TP
 
@@ -128,10 +128,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Mis à jour de routes.php, création du méthode motif_route dans router.php et mis à jour de repartir
+- **Résultat** (captures dans `journal/seance-03/captures/`) : images.png
+- **Limites constatées** : aucune
 
 ---
 
@@ -139,60 +139,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique est index.php dans public. Le problème de la séance 2 qui est résolue est que chaque page est un fichier que le navigateur appelle directement (liste.php, detail.php)
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+>  public/ est le seul dossier exposé par le serveur pour éviter d'exposer les fichiers sensible comme la base de donnée 
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> $_SERVER['REQUEST_URI'] contient l'url appeler par l'utilsiateur. On isole le chemin avec un parse_url et un rtrim
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 c'est pour les urls qui n'existe pas et 405 pour les urls qui existe mais méthode incorrect 
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() charge en mémoire le contenue avant d'afficher, ob_get_clean() sert à afficher le contenue qui est charger depuis le mémoire.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> L'utilisation d'un ORM est mieux. Toutes les services sont placés dans actions.php au lieu d'un emplacement unique pour chaque entité.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : ob_start() et ob_get_clean()
+- **Une notion encore floue** : aucune
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Pas d'utilisateur 
+  2. Les formulaires ne sont pas protégés contre les requêtes envoyées contre les utilisateurs
+  3. Le code des actions mélange encore les validations et les requêtes SQL
+- **Question à poser en début de séance 4** : Comment organiser le code et sécuriser les formulaires pour que seules les personnes autorisées puissent modifier les prêts ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☒ |
+| Écrire une expression régulière simple | ☐ | ☒ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
