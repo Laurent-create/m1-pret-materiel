@@ -40,6 +40,12 @@ class Pret
 
         if ($datesValides && $valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs[] = 'La date de retour doit être postérieure ou égale à la date de sortie.';
+        } elseif ($datesValides) {
+            $sortie = new DateTime($valeurs['date_sortie']);
+            $retour = new DateTime($valeurs['date_retour']);
+            if ($sortie->diff($retour)->days > 14) {
+                $erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
+            }
         }
 
         $id = (int) ($valeurs['equipement'] ?? 0);

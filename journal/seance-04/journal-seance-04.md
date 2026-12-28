@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 9:30 | 2 | Compléte les trous, création du script de test essai.php (puis supprimé) | Na pas savoir comment fonctionne spl_autoload_register | Lecture d'une documentation sur stack overflow |
 | 10:05 | 3 | Suivie du cahier de charge et des exigences pour réaliser la partie 3 demandé | aucune | |
 | 11:15 | 4 | création et test de modeles.php | aucune | |
-| | 5 | | | |
+| 11:40 | 5 | Ajout de la regle des 14 jours et verification des dépendances | aucune | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : seule Pret.php à été modifier (méthode valider()). j'ai creer une méthode valide dans inc db.php donc seule cette méthode aurait été modifier mais sans celle ci, il y aurait pu etre plus difficile et non centralisé.
 
 ---
 
@@ -68,19 +68,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | aucune erreur| Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Pas de retour | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Pas de retour | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Pas de retour | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | pas de changement | oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : un prêt de 14 jours est accepté, à partir de 15 jours il est refusé. Un fichier modifié : seance-04/app/Models/Pret.php.
+- **Même modification dans la séance 2 : fichiers concernés** : seance-02/inc/db.php, dans la fonction valide() appelée par formulaire.php.
+- **Conclusion sur la séparation des responsabilités** : la règle métier est dans le modèle ; il n'est pas nécessaire de modifier le contrôleur ou la vue.
 
 ---
 
