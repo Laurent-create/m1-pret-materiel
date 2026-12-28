@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 9:00 | 1 | Complété les trous, implémentation des 04 méthodes demandées | aucune | |
 | 9:30 | 2 | Compléte les trous, création du script de test essai.php (puis supprimé) | Na pas savoir comment fonctionne spl_autoload_register | Lecture d'une documentation sur stack overflow |
 | 10:05 | 3 | Suivie du cahier de charge et des exigences pour réaliser la partie 3 demandé | aucune | |
-| | 4 | | | |
+| 11:15 | 4 | création et test de modeles.php | aucune | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,7 +56,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les parties de l'app impossibles à tester ici c'est le controller, view et routes car on a besoin d'un navigatuer ou d'un requete curl ou autre pour cela 
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
