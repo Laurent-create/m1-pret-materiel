@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 9:00 | 1 | Complété les trous, implémentation des 04 méthodes demandées | aucune | |
 | 9:30 | 2 | Compléte les trous, création du script de test essai.php (puis supprimé) | Na pas savoir comment fonctionne spl_autoload_register | Lecture d'une documentation sur stack overflow |
-| | 3 | | | |
+| 10:05 | 3 | Suivie du cahier de charge et des exigences pour réaliser la partie 3 demandé | aucune | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +52,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode erreur du controleur de base est en publique afin qu'on puisse y accéder meme en dehors du class qui hérite de controller, il suffit d'instance un new controlller, et faire appel à erreur. Regroupe la validation dans le modèle sert à séparer le métier du controller.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 

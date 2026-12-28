@@ -4,11 +4,17 @@ namespace App\Core;
 
 class Router
 {
+    private array $routes;
+
+    public function __construct(array $routes)
+    {
+        $this->routes = $routes;
+    }
+
     public function motif_route(string $route): array
     {
         $segments = explode('/', $route);
         $parametres = [];
-
         foreach ($segments as &$segment) {
             if (preg_match('/^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/', $segment, $correspondance) === 1) {
                 $parametres[] = $correspondance[1];
@@ -18,37 +24,33 @@ class Router
             }
         }
         unset($segment);
-
         return ['#^' . implode('/', $segments) . '$#', $parametres];
     }
 
-    public function repartir(string $methode, string $chemin, array $routes): void
+    public function repartir(Request $requete): void
     {
-        $chemin_connu = false;
-
-        foreach ($routes as [$methode_route, $route, $action]) {
-            [$motif, $parametres] = motif_route($route);
-            if (preg_match($motif, $chemin, $trouve) !== 1) {
+        $cheminConnu = false;
+        foreach ($this->routes as [$methode, $route, $action]) {
+            [$motif, $parametres] = $this->motif_route($route);
+            if (preg_match($motif, $requete->chemin(), $trouve) !== 1) {
                 continue;
             }
-            $chemin_connu = true;
-
-            if ($methode_route !== $methode) {
+            $cheminConnu = true;
+            if ($methode !== $requete->methode()) {
                 continue;
             }
-
-            $arguments = [];
-            foreach ($parametres as $index => $parametre) {
-                $arguments[] = (int) $trouve[$index + 1];
-            }
-            $action(...$arguments);
+            array_shift($trouve);
+            [$classe, $methodeAction] = $action;
+            $controleur = new $classe($requete);
+            $controleur->$methodeAction(...array_map('intval', $trouve));
             return;
         }
 
-        if ($chemin_connu) {
-            erreur(405, 'Méthode non autorisée pour cette adresse.');
+        $controleur = new Controller($requete);
+        if ($cheminConnu) {
+            $controleur->erreur(405, 'Méthode non autorisée pour cette adresse.');
             return;
         }
-        erreur(404, 'Page introuvable.');
+        $controleur->erreur(404, 'Page introuvable.');
     }
 }

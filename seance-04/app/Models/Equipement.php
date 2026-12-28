@@ -13,18 +13,27 @@ class Equipement
         return $stmt->fetch();
     }
 
-    public static function tous(string $recherche = ''): array|false
+    public static function tous(string $recherche = '', string $etat = ''): array
     {
         $requete = 'SELECT * FROM equipements';
-        if ($recherche === '') {
-            $requete .= ' ORDER BY reference';
-        } else {
-            $requete .= ' WHERE designation LIKE :recherche ORDER BY reference';
+        $conditions = [];
+        if ($recherche !== '') {
+            $conditions[] = 'designation LIKE :recherche';
         }
+        if ($etat !== '') {
+            $conditions[] = 'etat = :etat';
+        }
+        if ($conditions) {
+            $requete .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+        $requete .= ' ORDER BY reference';
         $termeRecherche = '%' . $recherche . '%';
         $stmt = Database::connexion()->prepare($requete);
         if ($recherche !== '') {
             $stmt->bindParam(':recherche', $termeRecherche);
+        }
+        if ($etat !== '') {
+            $stmt->bindParam(':etat', $etat);
         }
         $stmt->execute();
         return $stmt->fetchAll();
