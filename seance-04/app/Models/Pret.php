@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\Validateur;
 use DateTime;
 use Throwable;
 
@@ -19,19 +20,18 @@ class Pret
     {
         $erreurs = [];
 
-        if (trim($valeurs['nom'] ?? '') === '') {
+        if (!Validateur::obligatoire($valeurs['nom'] ?? '')) {
             $erreurs[] = 'Le nom est obligatoire.';
         }
 
-        if (!filter_var($valeurs['email'] ?? '', FILTER_VALIDATE_EMAIL)) {
+        if (!Validateur::email($valeurs['email'] ?? '')) {
             $erreurs[] = 'L’adresse e-mail est invalide.';
         }
 
         $datesValides = true;
         foreach (['date_sortie', 'date_retour'] as $champ) {
             $texte = $valeurs[$champ] ?? '';
-            $date = DateTime::createFromFormat('!Y-m-d', $texte);
-            if (!$date || $date->format('Y-m-d') !== $texte) {
+            if (!Validateur::date($texte)) {
                 $erreurs[] = 'Les dates de sortie et de retour sont obligatoires et doivent être valides.';
                 $datesValides = false;
                 break;
