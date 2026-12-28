@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 9:00 | 1 | Complété les trous, implémentation des 04 méthodes demandées | aucune | |
-| | 2 | | | |
+| 9:30 | 2 | Compléte les trous, création du script de test essai.php (puis supprimé) | Na pas savoir comment fonctionne spl_autoload_register | Lecture d'une documentation sur stack overflow |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : Le fonction de chargeur est appelé lors de la 1er utilisation du class s'il n'est pas encore charger. Si le nom du fichier ne correspond pas au nom de classe une erreur se déclenche, donc le chargement echoue.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
