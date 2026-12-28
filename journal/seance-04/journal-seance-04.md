@@ -33,7 +33,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 9:00 | 1 | Complété les trous, implémentation des 04 méthodes demandées | aucune | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,7 +44,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : static signifie que la méthode peut etre appelé dans instancer un nouvelle object sur cette classe. Connexion est conservée dans une propriété statique pour n'avoir qu'une seule connexion ouvert. self:: c'est pour les attributs et méthodes statique de la class alors que this-> c'est pour les propriétes qui ne sont pas statique.
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
