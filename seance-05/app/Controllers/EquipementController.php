@@ -28,4 +28,22 @@ class EquipementController
         $prets = Pret::deEquipement($id);
         afficher('detail', compact('equipement', 'prets'), 'Détail de l’équipement');
     }
+
+    public function apiListe(): void
+    {
+        Flight::json(Equipement::tous());
+    }
+
+    public function apiDetail(string $id): void
+    {
+        $id = (int) $id;
+        $equipement = Equipement::trouver($id);
+
+        if (!$equipement) {
+            Flight::json(['message' => 'Équipement introuvable.'], 404);
+            return;
+        }
+
+        Flight::json($equipement);
+    }
 }

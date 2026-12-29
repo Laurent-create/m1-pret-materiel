@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003337 |
 | **Nom et prénom** | RANDRIAMANANJARA Mamisoa Laurent |
 | **Date** | 29/12/2027 |
-| **Durée réelle** | |
+| **Durée réelle** | 3 heures |
 | **Dépôt public** | https://github.com/Laurent-create/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | Partie 6 : seance 05 |
 | **Système et version de PHP** | Windows et PHP 8.6.1 |
 
 ---
@@ -42,7 +42,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 14:50 | 3 | Migration des controleurs et des vues vers Flight, test des routes et du formulaire | sur le traitement de erreur dans helper | voir section IA |
 | 16:00 | 4 | Compléte le tableau demander et tirer une conclusion | aucune | |
 | 16:20 | 5 | Lecture du code de Flight et test des codes de réponse | comprendre ou le code 405 est choisi | lecture de Router.php et Engine.php |
-| | 6 | | | |
+| 16:35 | 6 | Option A : ajout des routes API pour afficher les equipements en JSON | aucune | |
 
 ### Questions posées par le TP
 
@@ -129,10 +129,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Ajout des routes dans routes.php et des méthodes dans EquipementController pour renvoyer les données avec Flight::json().
+- **Résultat** (captures dans `journal/seance-05/captures/`) : image.png
+- **Limites constatées** : La liste renvoie tous les equipements sans pagination.
 
 ---
 
@@ -140,60 +140,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer gère tous les dépendances de l'app, sans on serait obligé de gérer manuellment les dépendances 
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> composer contient les versions exactent des dépendances, mais vendor contient les fichiers des dépendances.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> On donne à Flight la classe du contrôleur et le nom de sa méthode dans la déclaration de la route.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> La redirection avec header envoyer un code 302 et celui de flight un 303
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Les gabarits et les validations des types de query
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Un micro-framework évite de coder certaines choses à la main. On peut s’en passer pour une application simple, afin de ne pas ajouter une dépendance.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le role de Composer et du fichier composer.lock.
+- **Une notion encore floue** : aucune
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune.
+- **Part du travail assistée par l'IA** (estimation en %) : 15%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+  1. Docker est installé : docker --version affiche 28.4.0.
+  2. docker info arrive à se connecter au moteur Docker Desktop.
+  3. docker run --rm hello-world fonctionne.
+- **Question à poser en début de séance 6** : aucune question
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☒ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☒ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☒ | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | ☒ | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé
