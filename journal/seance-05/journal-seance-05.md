@@ -37,8 +37,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 14:00 | 1 | Configuration du chargement PSR-4 dans composer.json, remplacement du chargeur maison par celui de Composer | Erreur OpenSSL pendant l'installation de Flight | Activation de l'extension openssl dans php.ini |
-| | 2 | | | |
+| 14:00 | 1 | Compléter les trous demandées  | Erreur OpenSSL pendant l'installation de Flight | Activation de l'extension openssl dans php.ini |
+| 14:15 | 2 | Compléter les trous demandées | sur les trous   | lecture documentation dans https://docs.flightphp.com/ |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -52,7 +52,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : Flight crée l'objet contrôleur. Flight passe l'identifiant de l'URL en chaîne donc on a cette erreur si c'est un int 
+<h3>App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Mamisoa\Documents\ITU\Master\Rojo\m1-pret-materiel\seance-05\vendor\flightphp\core\flight\core\Dispatcher.php on line 344 (0)</h3>
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 

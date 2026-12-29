@@ -2,22 +2,24 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 use Throwable;
 
-class PretController extends Controller
+class PretController
 {
     public function formulaire(): void
     {
+        /*
         $equipements = Equipement::disponibles();
         $valeurs = ['equipement' => $this->requete->get('equipement'), 'nom' => '', 'email' => '', 'date_sortie' => '', 'date_retour' => '', 'remarques' => ''];
         $this->vue('formulaire', ['equipements' => $equipements, 'valeurs' => $valeurs, 'erreurs' => []], 'Nouveau prêt');
+        */
     }
 
     public function enregistrer(): void
     {
+        /*
         $valeurs = [];
         foreach (['equipement', 'nom', 'email', 'date_sortie', 'date_retour', 'remarques'] as $champ) {
             $valeurs[$champ] = $this->requete->post($champ);
@@ -35,10 +37,12 @@ class PretController extends Controller
         }
         $equipements = Equipement::disponibles();
         $this->vue('formulaire', compact('equipements', 'valeurs', 'erreurs'), 'Nouveau prêt');
+        */
     }
 
     public function retour(int $id): void
     {
+        /*
         try {
             $equipementId = Pret::rendre($id);
             if ($equipementId === false) {
@@ -49,5 +53,6 @@ class PretController extends Controller
         } catch (Throwable $exception) {
             $this->erreur(500, 'Impossible d’enregistrer le retour.');
         }
+        */
     }
 }
