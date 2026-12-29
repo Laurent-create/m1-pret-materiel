@@ -41,7 +41,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 14:15 | 2 | Compléter les trous demandées | sur les trous   | lecture documentation dans https://docs.flightphp.com/ |
 | 14:50 | 3 | Migration des controleurs et des vues vers Flight, test des routes et du formulaire | sur le traitement de erreur dans helper | voir section IA |
 | 16:00 | 4 | Compléte le tableau demander et tirer une conclusion | aucune | |
-| | 5 | | | |
+| 16:20 | 5 | Lecture du code de Flight et test des codes de réponse | comprendre ou le code 405 est choisi | lecture de Router.php et Engine.php |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -71,7 +71,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Pour une méthode non autorisée les deux renvoie 405, mais la redirection de Flight renvoie 303 au lieu de 302 en séance 4. On voix directement les routes et les codes de réponses envoyers par flight.
 
 ---
 
@@ -92,9 +92,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : Dans vendor/flightphp/core/flight/net/Route.php, méthode matchUrl(), lignes 151 à 162.
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405. Router.php ligne 287 garde la route si l'URL correspond mais pas la methode. Engine.php lignes 699 à 702 appelle methodNotFound(), qui envoie 405.
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : Flight renvoie 303, la séance 4 renvoyait 302.
 
 ---
 
