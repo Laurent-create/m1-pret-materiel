@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 14:00 | 1 | Configuration du chargement PSR-4 dans composer.json, remplacement du chargeur maison par celui de Composer | Erreur OpenSSL pendant l'installation de Flight | Activation de l'extension openssl dans php.ini |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,7 +48,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : composer.lock contient les versions des dependances isntallées. On le versionne pour que tout le monde utilise les mêmes versions dans le projet. composer install installe les versions indiquées dans composer.lock, et composer update cherche les versions les plus récentes et met à jour composer.lock.
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
