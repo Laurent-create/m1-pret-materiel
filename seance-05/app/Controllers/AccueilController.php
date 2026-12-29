@@ -6,6 +6,6 @@ class AccueilController
 {
     public function index(): void
     {
-        // $this->vue('accueil', [], 'Accueil');
+        afficher('accueil', [], 'Accueil');
     }
 }

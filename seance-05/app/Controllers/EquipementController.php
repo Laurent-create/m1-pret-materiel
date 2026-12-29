@@ -10,20 +10,22 @@ class EquipementController
 {
     public function liste(): void
     {
-        $recherche = trim((string) (Flight::request()->query->q ?? ''));
-        $etat = trim((string) (Flight::request()->query->etat ?? ''));
+        $query = Flight::request()->query;
+        $recherche = is_string($query->q ?? null) ? trim($query->q) : '';
+        $etat = is_string($query->etat ?? null) ? trim($query->etat) : '';
         $equipements = Equipement::tous($recherche, $etat);
-        // $this->vue('liste', compact('equipements', 'recherche', 'etat'), 'Équipements');
+        afficher('liste', compact('equipements', 'recherche', 'etat'), 'Équipements');
     }
 
-    public function detail(int $id): void
+    public function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
         if (!$equipement) {
-            // $this->erreur(404, 'Équipement introuvable.');
+            erreur(404, 'Équipement introuvable.');
             return;
         }
         $prets = Pret::deEquipement($id);
-        // $this->vue('detail', compact('equipement', 'prets'), 'Détail de l’équipement');
+        afficher('detail', compact('equipement', 'prets'), 'Détail de l’équipement');
     }
 }

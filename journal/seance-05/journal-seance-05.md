@@ -39,7 +39,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 14:00 | 1 | Compléter les trous demandées  | Erreur OpenSSL pendant l'installation de Flight | Activation de l'extension openssl dans php.ini |
 | 14:15 | 2 | Compléter les trous demandées | sur les trous   | lecture documentation dans https://docs.flightphp.com/ |
-| | 3 | | | |
+| 14:50 | 3 | Migration des controleurs et des vues vers Flight, test des routes et du formulaire | sur le traitement de erreur dans helper | voir section IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -69,14 +69,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200, page d'accueil affichée | Oui |
+| `GET /equipements/2` | 200, detail affiché | Oui |
+| `GET /equipements/abc` | 404 | Oui |
+| `GET /equipements/999` | 404 | Oui |
+| `POST /prets/nouveau` avec des données invalides | 200, erreurs et valeurs affichées | Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers l'équipement ; séance 4 : 302 | Oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405 | Oui |
+| `php tests/modeles.php` | 8 tests réussis | Oui |
 
 ---
 
@@ -94,23 +94,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3, niveau 2.
+- **Essai seul avant le prompt (durée, résultat)** : 10 min.
+- **Prompt envoyé** : « Analyse mon code et dis moi comme faire en sorte que renvoyer le code erreur http et arrête le traitement une fois l'affichage réaliser ».
+- **Réponse retenue (résumé)** : Explication de Flight::halt()
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : Flight::halt() envoie la page avec le code HTTP et arrête le traitement.
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
