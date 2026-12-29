@@ -40,7 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 14:00 | 1 | Compléter les trous demandées  | Erreur OpenSSL pendant l'installation de Flight | Activation de l'extension openssl dans php.ini |
 | 14:15 | 2 | Compléter les trous demandées | sur les trous   | lecture documentation dans https://docs.flightphp.com/ |
 | 14:50 | 3 | Migration des controleurs et des vues vers Flight, test des routes et du formulaire | sur le traitement de erreur dans helper | voir section IA |
-| | 4 | | | |
+| 16:00 | 4 | Compléte le tableau demander et tirer une conclusion | aucune | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,12 +52,22 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse : Flight crée l'objet contrôleur. Flight passe l'identifiant de l'URL en chaîne donc on a cette erreur si c'est un int 
-<h3>App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Mamisoa\Documents\ITU\Master\Rojo\m1-pret-materiel\seance-05\vendor\flightphp\core\flight\core\Dispatcher.php on line 344 (0)</h3>
+> Réponse : Flight crée l'objet contrôleur. Flight passe l'identifiant de l'URL en chaîne donc on a cette erreur si c'est un int <h3>App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Mamisoa\Documents\ITU\Master\Rojo\m1-pret-materiel\seance-05\vendor\flightphp\core\flight\core\Dispatcher.php on line 344 (0)</h3>
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+| Fonction | Séance 4 (code maison) | Séance 5 (Flight) | Lignes supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | Méthodes methode() et chemin() de Request | Flight lit la requête ; chemin_courant() utilise Flight::request()->url | 7 |
+| Correspondance des routes | Boucle dans Router::repartir() | Routes déclarées avec Flight::route() | 15 |
+| Paramètres d'URL | motif_route() construit la regex et le routeur convertit les paramètres | @id:[0-9]+ ; le contrôleur convertit l'id en entier | 15 |
+| Lecture de GET et POST | Méthodes get() et post() de Request | Flight::request()->query et data | 8 |
+| Rendu des vues | Controller::vue() avec extract() et ob_start() | afficher() utilise Flight::render() pour la vue et le layout | 8 |
+| Réponses 404 et 405 | Le routeur détecte l'erreur et appelle Controller::erreur() | Flight gère les routes inconnues et méthodes non autorisées ; notFound et erreur() affichent la page 404 | 8 |
+| Redirection | Controller::rediriger() avec header() | Flight::redirect() | 5 |
+| Chargement des classes | app/autoload.php avec spl_autoload_register() | vendor/autoload.php généré par Composer | 12 |
+
+> Réponse : Flight s'occupe du routage, des requetes, des reponses et du rendu des vues. Les modeles, la validation, les gabarits et les regles de gestion restent à notre charge.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
