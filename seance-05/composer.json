@@ -1,0 +1,12 @@
+{
+    "name": "etu/pret-materiel",
+    "authors": [
+        {
+            "name": "Mamisoa Laurent",
+            "email": "laurentrandri@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }
+}

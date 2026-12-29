@@ -27,6 +27,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Rappelez les trois éléments de code écrits à la main que vous aviez notés à la fin de la séance 4.
 
+1. Le routeur qui reconnaît les URL et appelle les contrôleurs.
+2. Le validateur pour les champs obligatoires, les e-mails et les dates.
+3. Le chargement automatique des classes.
+
 ---
 
 ## 2. Journal des étapes
